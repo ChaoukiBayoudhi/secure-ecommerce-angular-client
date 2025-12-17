@@ -1,0 +1,125 @@
+<div class="register-container">
+  <div class="register-card">
+    <h1>Create Account</h1>
+    
+    @if (error()) {
+      <div class="error-message" role="alert">
+        {{ error() }}
+      </div>
+    }
+    
+    @if (success()) {
+      <div class="success-message" role="alert">
+        Registration successful! Redirecting to login...
+      </div>
+    } @else {
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            [class.invalid]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched"
+            required
+          />
+          @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+            <span class="error-text">Please enter a valid email address</span>
+          }
+        </div>
+        
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input
+            id="username"
+            type="text"
+            formControlName="username"
+            autocomplete="username"
+            [class.invalid]="registerForm.get('username')?.invalid && registerForm.get('username')?.touched"
+            required
+          />
+          @if (registerForm.get('username')?.invalid && registerForm.get('username')?.touched) {
+            <span class="error-text">Username must be at least 3 characters and contain only letters, numbers, and underscores</span>
+          }
+        </div>
+        
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            autocomplete="new-password"
+            [class.invalid]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched"
+            required
+          />
+          @if (registerForm.get('password')?.value) {
+            <div class="password-strength">
+              <span [class]="'strength-' + getPasswordStrength()">
+                Strength: {{ getPasswordStrength() | titlecase }}
+              </span>
+            </div>
+          }
+          @if (registerForm.get('password')?.hasError('weakPassword')) {
+            <span class="error-text">Password must contain at least 2 of: uppercase, lowercase, number, special character</span>
+          }
+        </div>
+        
+        <div class="form-group">
+          <label for="password_confirm">Confirm Password</label>
+          <input
+            id="password_confirm"
+            type="password"
+            formControlName="password_confirm"
+            autocomplete="new-password"
+            [class.invalid]="registerForm.get('password_confirm')?.invalid && registerForm.get('password_confirm')?.touched"
+            required
+          />
+          @if (registerForm.get('password_confirm')?.hasError('passwordMismatch')) {
+            <span class="error-text">Passwords do not match</span>
+          }
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="first_name">First Name (Optional)</label>
+            <input
+              id="first_name"
+              type="text"
+              formControlName="first_name"
+              autocomplete="given-name"
+            />
+          </div>
+          
+          <div class="form-group">
+            <label for="last_name">Last Name (Optional)</label>
+            <input
+              id="last_name"
+              type="text"
+              formControlName="last_name"
+              autocomplete="family-name"
+            />
+          </div>
+        </div>
+        
+        <button
+          type="submit"
+          [disabled]="loading() || registerForm.invalid"
+          class="btn btn-primary"
+        >
+          @if (loading()) {
+            <span>Creating account...</span>
+          } @else {
+            <span>Register</span>
+          }
+        </button>
+      </form>
+    }
+    
+    <div class="links">
+      <a routerLink="/login">Already have an account? Login</a>
+    </div>
+  </div>
+</div>
+
