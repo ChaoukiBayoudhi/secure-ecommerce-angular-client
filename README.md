@@ -60,7 +60,7 @@ Before you begin, ensure you have the following installed:
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/YOUR_USERNAME/secure-ecommerce-angular-client.git
+   git clone https://github.com/ChaoukiBayoudhi/secure-ecommerce-angular-client.git
    cd secure-ecommerce-angular-client
    ```
 
